@@ -4,7 +4,7 @@ React and TypeScript frontend with Bootstrap, Axios and React Router. Spring Boo
 
 ## Configure MongoDB Atlas
 
-Copy `.env.example` to `.env` in this project folder and set `MONGODB_URI` to your Atlas connection string. Use a dedicated database such as `shipdb_lab12`, allow this computer in Atlas Network Access, and use a database user permitted to read and write that database. URL-encode reserved characters in the password. Never commit `.env`.
+Copy `.env.example` to `.env` in this project folder and set `MONGODB_URI` to your Atlas connection string. The application defaults to the dedicated database `shipdb_lab12` (set `MONGODB_DATABASE` to override it). allow this computer in Atlas Network Access, and use a database user permitted to read and write that database. URL-encode reserved characters in the password. Never commit `.env`.
 
 ## Run the backend
 
