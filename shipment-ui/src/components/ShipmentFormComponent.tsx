@@ -6,18 +6,19 @@ import { addShipment, getShipmentById, updateShipment } from '../services/Shipme
 import type { ShipmentInput } from '../types/Shipment';
 const blankForm: ShipmentInput = {senderName:'',receiverName:'',destination:'',status:'PENDING'};
 export default function ShipmentFormComponent() {
+  const {id} = useParams<{id:string}>();
+  return <ShipmentForm key={id ?? 'new'} id={id}/>;
+}
+function ShipmentForm({id}:{id:string | undefined}) {
   const [formData,setFormData] = useState<ShipmentInput>(blankForm);
   const [errorMessage,setErrorMessage] = useState('');
   const [saving,setSaving] = useState(false);
-  const [loading,setLoading] = useState(false);
+  const [loading,setLoading] = useState(Boolean(id));
   const [loadFailed,setLoadFailed] = useState(false);
-  const {id} = useParams<{id:string}>();
   const navigate = useNavigate();
   useEffect(() => {
     let active = true;
-    setErrorMessage(''); setLoadFailed(false);
-    if (!id) { setFormData(blankForm); setLoading(false); return; }
-    setLoading(true);
+    if (!id) return;
     getShipmentById(id).then(shipment => {
       if (active) setFormData({senderName:shipment.senderName,receiverName:shipment.receiverName,destination:shipment.destination,status:shipment.status});
     }).catch(error => {
